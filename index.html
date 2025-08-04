@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Galaxy + Matrix Rain</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      #galaxyCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 1;
+        pointer-events: auto;
+      }
+      #matrixCanvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 2;
+        pointer-events: none;
+        background: transparent;
+      }
+    </style>
+    <script
+      async
+      src="https://ga.jspm.io/npm:es-module-shims@1.6.3/dist/es-module-shims.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <iframe
+      id="yt-player"
+      width="0"
+      height="0"
+      src="https://www.youtube.com/embed/6aP6ErgFS44?
+         autoplay=1      /* start immediately */
+         &loop=1         /* loop when done */
+         &playlist=6aP6ErgFS44 /* required for loop */
+         &mute=1         /* muted initially to satisfy autoplay policies */
+         &controls=0
+         &modestbranding=1
+         &rel=0"
+      allow="autoplay; encrypted-media"
+      style="border: none; position: absolute; left: -9999px"
+    ></iframe>
+    <canvas id="galaxyCanvas"></canvas>
+    <canvas id="matrixCanvas"></canvas>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Three.js galaxy code -->
+    <script type="module" src="galaxy.js"></script>
+    <!-- Matrix rain code -->
+    <script src="matrix.js"></script>
+  </body>
+</html>
